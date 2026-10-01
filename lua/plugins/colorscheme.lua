@@ -13,6 +13,10 @@ M.specs = {
 function M.config()
   vim.cmd.colorscheme 'unokai'
 
+  -- Follow the Omarchy theme (no-op off Omarchy). Registered before the custom
+  -- highlights below so those still win.
+  require('omarchy_theme').setup()
+
   local colors = {
     border = '#0000ff',
     none = 'NONE',
