@@ -130,6 +130,10 @@ local function refresh()
   end
   apply(p)
   applying = false
+  -- apply() just repainted opaque backgrounds over whatever the other
+  -- ColorScheme handlers (transparency, float/border overrides) set while we
+  -- were guarded. Fire the event again so they run after us.
+  vim.api.nvim_exec_autocmds('ColorScheme', { modeline = false })
 end
 
 function M.setup()
