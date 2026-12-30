@@ -188,6 +188,12 @@ function M.config()
     pattern = 'markdown',
     once = true,
     callback = function(ev)
+      -- No vault on this machine (e.g. a fresh Linux box): obsidian.nvim errors
+      -- on setup without a valid workspace, breaking every markdown open.
+      if vim.fn.isdirectory(vim.fn.expand '~/vaults/CyperX') == 0 then
+        return
+      end
+
       -- =========================================================================
       -- CORE SETUP
       -- =========================================================================

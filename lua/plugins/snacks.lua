@@ -201,6 +201,27 @@ function M.config()
   -- opening a vertical split). See lua/custom/milli_follow.lua for why.
   require('custom.milli_follow').attach(splash_name)
 
+  -- `nvim .` (Omarchy's `n` alias) hands nvim a directory. Snacks only opens the
+  -- dashboard when argc() == 0, netrw is disabled and oil isn't the default
+  -- explorer, so that case was a blank buffer. Treat a lone directory argument
+  -- as "start here, show the dashboard".
+  vim.api.nvim_create_autocmd('VimEnter', {
+    once = true,
+    callback = function()
+      if vim.fn.argc() ~= 1 then
+        return
+      end
+      local dir = vim.fn.argv(0)
+      if vim.fn.isdirectory(dir) == 0 then
+        return
+      end
+      vim.cmd.cd(vim.fn.fnameescape(dir))
+      vim.cmd.enew()
+      vim.cmd 'silent! bwipeout #'
+      Snacks.dashboard.open()
+    end,
+  })
+
   Snacks.toggle.new {
     id = 'ufo',
     name = 'Enable/Disable ufo',
